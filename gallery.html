@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo Memories — Happy Birthday Riya</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-locked">
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="bokeh bokeh-1"></div>
+    <div class="bokeh bokeh-2"></div>
+    <div class="bokeh bokeh-3"></div>
+  </div>
+
+  <!-- Surprise Reveal Passcode Lock -->
+  <div id="surprise-curtain" class="surprise-curtain" role="dialog" aria-modal="true" aria-label="Birthday Passcode Lock">
+    <div class="curtain-card">
+      <div class="lock-avatar-wrap">
+        <img class="lock-avatar" src="images/photo-5.jpg" alt="Riya" />
+        <span class="lock-badge" aria-hidden="true">🔒</span>
+      </div>
+      <h2>Unlock <span data-bind="recipientName">Riya</span>'s Surprise</h2>
+      <p>Enter the 4-digit secret birthday code to open your gift</p>
+
+      <div id="pin-dots" class="pin-dots" aria-label="Passcode digits">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+
+      <div id="lock-feedback" class="lock-feedback" aria-live="polite"></div>
+
+      <div class="keypad-grid" role="group" aria-label="Numeric keypad">
+        <button class="key-btn" data-key="1" type="button">1</button>
+        <button class="key-btn" data-key="2" type="button">2<small>ABC</small></button>
+        <button class="key-btn" data-key="3" type="button">3<small>DEF</small></button>
+        <button class="key-btn" data-key="4" type="button">4<small>GHI</small></button>
+        <button class="key-btn" data-key="5" type="button">5<small>JKL</small></button>
+        <button class="key-btn" data-key="6" type="button">6<small>MNO</small></button>
+        <button class="key-btn" data-key="7" type="button">7<small>PQRS</small></button>
+        <button class="key-btn" data-key="8" type="button">8<small>TUV</small></button>
+        <button class="key-btn" data-key="9" type="button">9<small>WXYZ</small></button>
+        <button id="key-clear" class="key-btn key-action" type="button" title="Clear">Clear</button>
+        <button class="key-btn" data-key="0" type="button">0</button>
+        <button id="key-back" class="key-btn key-action" type="button" title="Backspace">⌫</button>
+      </div>
+
+      <button id="show-hint-btn" class="hint-link-btn" type="button">Need a clue? Tap for a hint ✨</button>
+    </div>
+  </div>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html">
+        <span class="brand-sparkle">✦</span>
+        <span>Birthday Keepsake</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="index.html">Celebration</a>
+        <a class="nav-link active" href="gallery.html">Memories</a>
+        <a class="nav-link" href="game.html">Memory Game</a>
+        <a class="nav-link" href="wishes.html">Wishes &amp; Letter</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="music-toggle" class="icon-btn" type="button" title="Play Birthday Tune">🎵 <span>Play Tune</span></button>
+        <button id="open-customize" class="icon-btn" type="button" title="Personalize Name &amp; Note">✎ <span>Personalize</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="subpage-hero">
+      <div class="container">
+        <span class="eyebrow-pill">✦ 17 December · Cherished Frames</span>
+        <h1>Moments of <span style="color:var(--gold-soft); font-style:italic;" data-bind="recipientName">Riya</span></h1>
+        <p class="section-desc light" style="max-width:560px; margin:0 auto;">
+          Every smile, every festive evening, and every candid frame collected in one place. Tap any Polaroid to view up close.
+        </p>
+      </div>
+    </section>
+
+    <section class="cream-band">
+      <div class="container">
+        <div class="gallery-toolbar">
+          <div class="filter-pills" role="group" aria-label="Filter photos">
+            <button class="filter-pill active" data-filter="all" type="button">All 5 Photos</button>
+            <button class="filter-pill" data-filter="festive" type="button">Festive Nights</button>
+            <button class="filter-pill" data-filter="candid" type="button">Candid Hearts</button>
+          </div>
+          <button id="slideshow-btn" class="btn-dark" type="button">▶ Play Memory Slideshow</button>
+        </div>
+
+        <div id="polaroid-grid" class="polaroid-grid" aria-live="polite"></div>
+
+        <!-- Storybook Memory Timeline -->
+        <section class="timeline-section" aria-label="Storybook Memory Timeline">
+          <div class="section-header">
+            <span class="section-kicker">Storybook Timeline</span>
+            <h2 class="section-title">Five Chapters of <span style="color:var(--rose);" data-bind="recipientName">Riya</span></h2>
+            <p class="section-desc">From glowing festive nights to candid hearts — each portrait carries its own little story.</p>
+          </div>
+          <div id="memory-timeline" class="timeline-track"></div>
+        </section>
+
+        <div style="text-align:center; margin-top:52px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+          <a class="btn-dark" href="game.html">🃏 Play Photo Memory Game</a>
+          <a class="btn-primary" href="wishes.html">💌 Next: Read Birthday Wishes &amp; Letter →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Crafted as a birthday keepsake for <strong data-bind="recipientName">Riya</strong> (<span data-bind="birthdayDate">17 December</span>) · <span data-bind="senderName">With Endless Love</span>
+    <span style="margin-left:10px;"><button id="relock-surprise-btn" class="hint-link-btn" type="button">🔒 Lock Screen</button></span>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Photo Viewer">
+    <div class="lightbox-box">
+      <button id="lb-close" class="modal-close" type="button" aria-label="Close">×</button>
+      <div class="lightbox-media">
+        <img id="lb-img" src="" alt="" />
+      </div>
+      <div class="lightbox-info">
+        <span id="lb-tag" class="eyebrow-pill" style="margin-bottom:12px;">Memory</span>
+        <h3 id="lb-title"></h3>
+        <p id="lb-caption"></p>
+        <div class="lightbox-controls">
+          <button id="lb-prev" class="btn-secondary" type="button">← Previous</button>
+          <button id="lb-next" class="btn-primary" type="button">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Personalize Modal -->
+  <div id="customize-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Personalize Birthday Page">
+    <div class="customize-box">
+      <button id="close-customize" class="modal-close" type="button" aria-label="Close">×</button>
+      <h3>Personalize This Surprise</h3>
+      <p style="margin:0 0 16px; color:var(--text-muted-dark); font-size:0.92rem;">
+        Add her name and your custom birthday note. Changes save right in your browser across all pages.
+      </p>
+      <form id="customize-form">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="c-name">Birthday Person's Name</label>
+            <input id="c-name" name="recipientName" type="text" placeholder="e.g., Ananya" />
+          </div>
+          <div class="form-field">
+            <label for="c-edition">Badge / Occasion</label>
+            <input id="c-edition" name="ageOrEdition" type="text" placeholder="e.g., Happy 21st Birthday" />
+          </div>
+          <div class="form-field full">
+            <label for="c-sub">Hero Tagline</label>
+            <input id="c-sub" name="heroSubtitle" type="text" />
+          </div>
+          <div class="form-field">
+            <label for="c-sender">Signed By</label>
+            <input id="c-sender" name="senderName" type="text" placeholder="e.g., Always Yours, Harsh" />
+          </div>
+          <div class="form-field">
+            <label for="c-ltitle">Letter Heading</label>
+            <input id="c-ltitle" name="letterTitle" type="text" />
+          </div>
+          <div class="form-field full">
+            <label for="c-lbody">Birthday Letter Paragraphs (blank line between paragraphs)</label>
+            <textarea id="c-lbody" name="letterBody"></textarea>
+          </div>
+        </div>
+        <div class="customize-actions">
+          <button id="reset-customize" class="btn-dark" style="background:#f3eaf0;color:var(--text-dark);" type="button">Reset Default</button>
+          <button id="copy-share-link-btn" class="btn-dark" type="button">🔗 Copy Personalized Link</button>
+          <button class="btn-primary" type="submit">Save Personalization</button>
+        </div>
+        <div id="share-link-box" class="share-link-box" aria-live="polite">
+          <strong id="share-link-status">Shareable link copied! Send this link to Riya:</strong>
+          <input id="share-link-output" type="text" readonly aria-label="Shareable personalized link" />
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
